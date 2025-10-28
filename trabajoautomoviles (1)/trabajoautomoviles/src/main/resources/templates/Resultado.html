@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Trabajo CES 2 - Automóviles</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { text-align: center; }
+        .section { margin-top: 40px; }
+        h2 { color: #003366; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td {
+            border: 1px solid #817e7e;
+            padding: 8px;
+            text-align: left;
+            font-size: 14px;
+        }
+        th { background: #d5d5d5; }
+        .mono { font-family: monospace; }
+    </style>
+</head>
+<body>
+
+<h1>Trabajo CES 2 — Programación Funcional y Colecciones</h1>
+
+<!-- ✅ PUNTO 1 -->
+<div class="section">
+    <h2>Punto 1: Creación de Automóviles agrupados por Marca</h2>
+
+    <div th:each="entry : ${autosPorMarca}">
+        <h3>Marca: <span th:text="${entry.key}"></span></h3>
+
+        <table>
+            <tr>
+                <th>Modelo</th>
+                <th>Tipo</th>
+                <th>Kilometrajes</th>
+            </tr>
+
+            <tr th:each="auto : ${entry.value}">
+                <td th:text="${auto.modelo}"></td>
+                <td th:text="${auto.tipo}"></td>
+                <td class="mono" th:text="${auto.kilometrajes}"></td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- ✅ PUNTO 2 -->
+<div class="section">
+    <h2>Punto 2: Uso de Iteradores (Stack y Deque)</h2>
+
+    <h3>Stack — ListIterator()</h3>
+    <table>
+        <tr><th>#</th><th>Modelo</th><th>Marca</th></tr>
+        <tr th:each="a, stat : ${stack}">
+            <td th:text="${stat.index + 1}"></td>
+            <td th:text="${a.modelo}"></td>
+            <td th:text="${a.marca}"></td>
+        </tr>
+    </table>
+
+    <h3>Deque — Iterator()</h3>
+    <table>
+        <tr><th>#</th><th>Modelo</th><th>Marca</th></tr>
+        <tr th:each="a, stat : ${deque}">
+            <td th:text="${stat.index + 1}"></td>
+            <td th:text="${a.modelo}"></td>
+            <td th:text="${a.marca}"></td>
+        </tr>
+    </table>
+</div>
+
+<!-- ✅ PUNTO 3 -->
+<div class="section">
+    <h2>Punto 3: Programación Funcional — filter()</h2>
+
+    <p>Filtro aplicado: Marca <strong>MAZDA</strong></p>
+
+    <table>
+        <tr><th>Modelo</th><th>Tipo</th><th>Kilometrajes</th></tr>
+        <tr th:each="a : ${mazda}">
+            <td th:text="${a.modelo}"></td>
+            <td th:text="${a.tipo}"></td>
+            <td class="mono" th:text="${a.kilometrajes}"></td>
+        </tr>
+    </table>
+</div>
+
+<!-- ✅ PUNTO 4 -->
+<div class="section">
+    <h2>Punto 4: Function — Suma total del kilometraje por automóvil</h2>
+
+    <table>
+        <tr><th>Modelo</th><th>Marca</th><th>Total Km</th></tr>
+        <tr th:each="entry : ${totales.entrySet()}">
+            <td th:text="${entry.key.modelo}"></td>
+            <td th:text="${entry.key.marca}"></td>
+            <td th:text="${entry.value} + ' km'"></td>
+        </tr>
+    </table>
+</div>
+
+<!-- ✅ PUNTO 5 -->
+<div class="section">
+    <h2>Punto 5: Uso del método totalKilometraje()</h2>
+    <p>
+        Automóvil 1 total recorrido:
+        <strong th:text="${totalPrimero} + ' km'"></strong>
+    </p>
+</div>
+
+</body>
+</html>
